@@ -16,7 +16,7 @@ or an own new file that cannot conflict on merge.
 |---|---|---|
 | "Pentti" persona, per-group roles | `groups/<folder>/instructions.prepend.md` (upstream slot, first section, never dropped) | No — install state |
 | Five agent groups: **Pentti** (Jouni's DM on Signal *and* Telegram, one `agent-shared` conversation, folder `signal_jouni`), Oona, Venla, Kouluapu, Perhe | Upstream agent groups + wiring (two messaging groups → one agent group) | No |
-| Model (all groups: Claude Opus 5.5) | `NANOCLAW_DEFAULT_MODEL` in `.env` (per group: `ncl groups config update --model`) | No |
+| Model (all groups: Claude Opus 5.6) | `NANOCLAW_DEFAULT_MODEL` in `.env` (per group: `ncl groups config update --model`) | No |
 | Home Assistant read/control | `container/skills/home-assistant/` (skill + `ha-api` script); token injected by OneCLI | Own new files |
 | Wolfram Alpha (all groups) | `container/skills/wolfram-alpha/` (skill + script); appid injected by OneCLI as a query param | Own new files |
 | Google (calendar, mail, drive) | OneCLI Google app connection, granted per agent | No |
@@ -201,7 +201,7 @@ Todoist is also the only per-group MCP server (Pentti only).
 
 | Lever | Where | What it does |
 |---|---|---|
-| `NANOCLAW_DEFAULT_MODEL=claude-opus-5-5` | `.env` | Model for every group without its own `--model` |
+| `NANOCLAW_DEFAULT_MODEL=claude-opus-5-6` | `.env` | Model for every group without its own `--model` |
 | `NANOCLAW_GATEWAY_PROVIDER=onecli` | `.env` | Explicit gateway choice (only one is installed) |
 | `SIGNAL_CLI_PATH` | `.env` | JRE signal-cli wrapper (see below) |
 | `OPENAI_API_KEY` | `.env` | Used by upstream's Signal adapter for Whisper voice transcription (host-side, never in a container) |
