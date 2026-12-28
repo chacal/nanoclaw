@@ -26,10 +26,11 @@ or an own new file that cannot conflict on merge.
 | Signal: Markdown → text styles (`_` inside words, code spans, fenced blocks and `\_` escapes survive) | Own file `src/channels/signal-styles.ts` (CommonMark rules, no dependency) + one import line in `signal.ts` replacing the upstream regex converter | **Yes** |
 | Sender display names in the agent prompt (Kouluapu twins) | Patch in `container/agent-runner/src/formatter.ts` (upstream #3858) | **Yes** |
 | Telegram | Upstream `/add-telegram`, unchanged | No |
+| Channels come back after a boot with no internet | `src/modules/channel-recovery/`: every 60 s, with no time limit, hot-starts each channel that failed to start (any error type). Drop it once upstream retries by itself *and* covers Signal's plain `Error` (upstream PR #4055 + issue #4125, or PR #4763) | Own new files + one import line in `src/modules/index.ts` (keep it above `community-portal`: an upstream test expects that one last) |
 | Voice questions from Jouni's iPhone (Siri Shortcut "Kysymys Pentille") | Upstream `/add-emacs` HTTP channel wired to Pentti + LAN socket proxy + rules in Pentti's prepend (see below) | No |
 
 The **Yes** rows are the whole core diff: Signal adapter changes and the
-formatter patch. All are PR candidates (upstream's `channels` branch still has
+formatter patch (plus the one import line for channel recovery). All are PR candidates (upstream's `channels` branch still has
 the regex converter that broke `sensor.iphone_15_pro_max_battery_state`); open
 nothing upstream without Jouni's approval.
 
@@ -237,6 +238,11 @@ The unit runs `dist/index.js`, so **build first** (`pnpm run build`); then
 `logs/nanoclaw.log` and `logs/nanoclaw.error.log`. `KillMode=process`: check the
 port owner after a restart (normally nothing listens on :3000 now). Stamp the
 upgrade state after any upgrade, branch flip or commit (see Branch model).
+
+A host restart does **not** restart running agent containers: `KillMode=process`
+leaves them alive and the new host adopts them with their old config. After a
+model or `.env` change, also run `ncl groups restart --id <group>` for each
+group that has a running container.
 
 ## Removed in the 2026-11-21 refork
 
